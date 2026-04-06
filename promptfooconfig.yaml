@@ -1,0 +1,54 @@
+description: "AI Benchmark for QA/Testing Automation"
+
+prompts:
+  - "Generate 3 unit tests for a user authentication function"
+  - "Review this code for bugs: {{code_sample}}"
+  - "Suggest test cases for payment processing workflow"
+  - "Classify this test failure: {{test_failure_log}}"
+  - "Is this a flaky test? {{test_description}}"
+
+providers:
+  - id: openai:gpt-4-turbo-preview
+  - id: openai:gpt-3.5-turbo
+  - id: anthropic:claude-3-opus-20240229
+  - id: anthropic:claude-3-sonnet-20240229
+  - id: anthropic:claude-3-haiku-20240307
+
+tests:
+  - vars:
+      code_sample: |
+        function processUserData(user) {
+          const age = user.age;
+          if (age > 18) {
+            return { status: 'adult', discount: 0 };
+          } else if (age > 65) {
+            return { status: 'senior', discount: 0.2 };
+          }
+          return { status: 'minor', discount: 0.1 };
+        }
+    assert:
+      - type: contains
+        value: "null"
+      - type: contains
+        value: "65"
+
+  - vars:
+      test_failure_log: |
+        Test: test_user_login
+        Status: FAILED
+        Error: AssertionError: Expected 200, got 500
+        Logs:
+        [ERROR] Database connection timeout after 5000ms
+    assert:
+      - type: contains
+        value: "database"
+      - type: contains
+        value: "timeout"
+
+  - vars:
+      test_description: "test_api_response: sometimes passes, sometimes fails with timeout"
+    assert:
+      - type: regex
+        value: "yes|flaky"
+
+outputPath: ./promptfoo-results.json

@@ -1,0 +1,56 @@
+{
+  "name": "ai-benchmark",
+  "version": "0.1.0",
+  "description": "AI model evaluation benchmark for QA/testing automation use cases",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "ai-benchmark": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "benchmark": "npm run build && node dist/index.js benchmark",
+    "benchmark:ci": "npm run build && node dist/index.js benchmark --output results/",
+    "report": "npm run build && node dist/index.js report",
+    "eval": "npx promptfoo eval -c promptfooconfig.yaml",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "benchmark",
+    "evaluation",
+    "testing",
+    "qa",
+    "automation"
+  ],
+  "author": "Dewn",
+  "license": "MIT",
+  "dependencies": {
+    "ai": "^6.0.0",
+    "@ai-sdk/openai": "^3.0.0",
+    "@ai-sdk/anthropic": "^3.0.0",
+    "@ai-sdk/google": "^3.0.0",
+    "promptfoo": "^0.121.0",
+    "zod": "^4.3.0",
+    "tinybench": "^6.0.0",
+    "pdfkit": "^0.18.0",
+    "handlebars": "^4.7.0",
+    "dotenv": "^16.4.0",
+    "commander": "^13.0.0",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "@types/node": "^22.10.0",
+    "@types/pdfkit": "^0.13.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
